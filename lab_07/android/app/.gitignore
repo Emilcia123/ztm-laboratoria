@@ -1,0 +1,6 @@
+/build/*
+!/build/.npmkeep
+.gradle/
+local.properties
+app/src/main/assets/public
+capacitor-cordova-android-plugins

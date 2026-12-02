@@ -1,0 +1,98 @@
+import React, { useState } from 'react';
+import {
+  IonActionSheet,
+  IonCol,
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonGrid,
+  IonHeader,
+  IonIcon,
+  IonImg,
+  IonPage,
+  IonRow,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/react';
+import { camera, close, trash } from 'ionicons/icons';
+import { usePhotoGallery, type UserPhoto } from '../hooks/usePhotoGallery';
+import './Tab2.css';
+
+const Tab2: React.FC = () => {
+  const { photos, takePhoto, deletePhoto } = usePhotoGallery();
+  const [photoToDelete, setPhotoToDelete] = useState<UserPhoto>();
+
+  return (
+    <IonPage>
+      <IonHeader>
+        <IonToolbar>
+          <IonTitle>Galeria</IonTitle>
+        </IonToolbar>
+      </IonHeader>
+      <IonContent fullscreen>
+        <IonGrid>
+          <IonRow>
+            {photos.map((photo) => (
+              <IonCol size="6" key={photo.filepath}>
+                <IonImg
+                  src={photo.webviewPath}
+                  onClick={() => setPhotoToDelete(photo)}
+                />
+
+
+
+                {photo.lat !== undefined && photo.lon !== undefined && (
+                  <p className="photo-meta">
+                    <a
+                      href={`https://www.openstreetmap.org/?mlat=${photo.lat}&mlon=${photo.lon}&zoom=15`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {photo.lat.toFixed(4)}, {photo.lon.toFixed(4)}
+                    </a>
+                    {photo.temp !== undefined ? ` • ${photo.temp}°C` : ''}
+                  </p>
+                )}
+                
+              </IonCol>
+            ))}
+          </IonRow>
+        </IonGrid>
+
+        <IonFab vertical="bottom" horizontal="center" slot="fixed">
+          <IonFabButton onClick={() => takePhoto()}>
+            <IonIcon icon={camera} />
+          </IonFabButton>
+        </IonFab>
+
+
+
+        <IonActionSheet
+          isOpen={!!photoToDelete}
+          buttons={[
+            {
+              text: 'Usuń',
+              role: 'destructive',
+              icon: trash,
+              handler: () => {
+                if (photoToDelete) {
+                  deletePhoto(photoToDelete);
+                  setPhotoToDelete(undefined);
+                }
+              },
+            },
+            {
+              text: 'Anuluj',
+              icon: close,
+              role: 'cancel',
+            },
+          ]}
+          onDidDismiss={() => setPhotoToDelete(undefined)}
+        />
+      </IonContent>
+
+    </IonPage>
+  );
+};
+
+export default Tab2;

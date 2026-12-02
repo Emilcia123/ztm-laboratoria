@@ -1,0 +1,9 @@
+.photo-meta {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.photo-meta a {
+  color: var(--ion-color-primary);
+  text-decoration: underline;
+}
